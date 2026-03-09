@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Now</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: rgba(0, 0, 0, 0); /* Transparent background for body */
+            background: url('pexels-pixabay-46148.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+        .container {
+            margin: 50px auto;
+            width: 90%;
+            max-width: 600px;
+            background: rgba(0, 0, 0, 0.6); /* Semi-transparent black background */
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e90ff;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input, select, button {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+            width: 100%; /* Ensures consistent width */
+        }
+        .input-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        input[type="number"], input[type="button"] {
+            width: 48%; /* Adjust to make buttons and input have similar size */
+        }
+        button {
+            background-color: #1e90ff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border: none; /* Removes border from button */
+        }
+        button:hover {
+            background-color: #0073e6;
+        }
+        .flight-details {
+            display: flex;
+            justify-content: space-between;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .flight-details div {
+            text-align: center;
+        }
+        {
+            <img src="" alt="Girl in a jacket" width="500" height="600">   
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Book Now</h1>
+
+        <div class="flight-details">
+            <div>
+                <strong>Flight Name:</strong>
+                <span id="flight-name">Air India</span>
+            </div>
+            <div>
+                <strong>Flight ID:</strong>
+                <span id="flight-id">AI101</span>
+            </div>
+            <div>
+                <strong>Price:</strong>
+                <span id="flight-price" data-price="150">$150</span>
+            </div>
+        </div>
+
+        <form id="booking-form">
+            <label for="class">Class:</label>
+            <select id="class" name="class" required>
+                <option value="">Select</option>
+                <option value="economy">Economy</option>
+                <option value="business">Business</option>
+                <option value="premium">Premium</option>
+            </select>
+
+            <label for="seats">Number of Seats:</label>
+            <div class="input-container">
+                <input type="number" id="seats" name="seats" min="1" placeholder="Enter number of seats" required />
+                <input type="button" id="calculate-price" value="Calculate Price" />
+            </div>
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="passport-id">Passport ID:</label>
+            <input type="text" id="passport-id" name="passport-id" placeholder="Enter your Passport ID" required>
+
+            <label for="mobile">Mobile Number:</label>
+            <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        // Price calculation functionality
+        document.getElementById('calculate-price').addEventListener('click', function() {
+            const seatCount = document.getElementById('seats').value;
+            const basePrice = parseFloat(document.getElementById('flight-price').getAttribute('data-price'));
+            if (seatCount > 0) {
+                const totalPrice = seatCount * basePrice;
+                document.getElementById('flight-price').textContent = `$${totalPrice.toFixed(2)}`;
+            } else {
+                alert('Please enter a valid number of seats.');
+            }
+        });
+
+        // Form submission redirection to payment page
+        document.getElementById('booking-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            // Get the form data
+            const flightName = document.getElementById('flight-name').textContent;
+            const flightId = document.getElementById('flight-id').textContent;
+            const price = document.getElementById('flight-price').textContent.replace('$', '');
+            const seatCount = document.getElementById('seats').value;
+            const selectedClass = document.getElementById('class').value;
+            const name = document.getElementById('name').value;
+            const passportId = document.getElementById('passport-id').value;
+            const mobile = document.getElementById('mobile').value;
+            const email = document.getElementById('email').value;
+
+            // Redirect to payment.html with query parameters
+            const queryString = `payment.html?flightName=${encodeURIComponent(flightName)}&flightId=${encodeURIComponent(flightId)}&price=${encodeURIComponent(price)}&seats=${encodeURIComponent(seatCount)}&class=${encodeURIComponent(selectedClass)}&name=${encodeURIComponent(name)}&passportId=${encodeURIComponent(passportId)}&mobile=${encodeURIComponent(mobile)}&email=${encodeURIComponent(email)}`;
+            window.location.href = queryString;
+        });
+    </script>
+</body>
+</html>

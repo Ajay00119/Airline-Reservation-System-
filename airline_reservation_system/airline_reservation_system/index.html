@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Reservation System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+        header {
+            background-color: #1e90ff;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+        }
+        .container {
+            margin: 50px auto;
+            width: 90%;
+            max-width: 800px;
+            background: #333;
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input, select, button {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #1e90ff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0073e6;
+        }
+        .row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .row > div {
+            flex: 1;
+        }
+        .flight-details {
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .flight-details div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .enquiry-button {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Airline Reservation System
+    </header>
+    <div class="container">
+        <form id="search-form">
+            <div class="row">
+                <div>
+                    <label for="from">From:</label>
+                    <input type="text" id="from" name="from" placeholder="Enter departure location">
+                </div>
+                <div>
+                    <label for="to">To:</label>
+                    <input type="text" id="to" name="to" placeholder="Enter destination">
+                </div>
+            </div>
+            <div class="row">
+                <div>
+                    <label for="date">Date:</label>
+                    <input type="date" id="date" name="date">
+                </div>
+                <div>
+                    <label for="ticket-type">Ticket Type:</label>
+                    <select id="ticket-type" name="ticket-type">
+                        <option value="normal">Normal Ticket</option>
+                        <option value="emergency">Emergency Ticket</option>
+                    </select>
+                </div>
+            </div>
+            <button type="button" id="search-flights">Search Flights</button>
+        </form>
+        <div id="flight-results" class="flight-details" style="display: none;">
+            <h3>Available Flights</h3>
+            <div id="flights-container"></div>
+        </div>
+        <div class="enquiry-button">
+            <button type="button" id="enquiry-button" onclick="alert('Enquiry functionality coming soon!')">Enquiry</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to simulate searching for flights
+        document.getElementById("search-flights").addEventListener("click", function () {
+            const ticketType = document.getElementById("ticket-type").value;
+            const date = new Date(document.getElementById("date").value);
+            const today = new Date();
+
+            const flightsContainer = document.getElementById("flights-container");
+            flightsContainer.innerHTML = "";
+
+            // Simulate available flights based on ticket type
+            const availableFlights = [
+                { name: "Air India", id: "AI101", price: 150, date: "2025-01-25" },
+                { name: "IndiGo", id: "IG102", price: 120, date: "2025-01-27" },
+                { name: "SpiceJet", id: "SJ103", price: 100, date: "2025-01-30" }
+            ];
+
+            // Filter flights based on ticket type
+            const filteredFlights = availableFlights.filter(flight => {
+                const flightDate = new Date(flight.date);
+                if (ticketType === "normal" && flightDate > today && flightDate <= new Date(today.setMonth(today.getMonth() + 3))) {
+                    return true;
+                }
+                if (ticketType === "emergency" && flightDate >= today && flightDate <= new Date(today.setDate(today.getDate() + 2))) {
+                    return true;
+                }
+                return false;
+            });
+
+            // Display filtered flights
+            if (filteredFlights.length > 0) {
+                filteredFlights.forEach(flight => {
+                    const flightDiv = document.createElement("div");
+                    flightDiv.innerHTML = `
+                        <div>
+                            <span>${flight.name} (ID: ${flight.id})</span>
+                            <span>Price: $${flight.price}</span>
+                            <button onclick="window.location.href='book_now.html'">booknow</button>
+                        </div>
+                    `;
+                    flightsContainer.appendChild(flightDiv);
+                });
+                document.getElementById("flight-results").style.display = "block";
+            } else {
+                flightsContainer.innerHTML = "<p>No flights available for the selected criteria.</p>";
+                document.getElementById("flight-results").style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

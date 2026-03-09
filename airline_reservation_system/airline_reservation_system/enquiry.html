@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Enquiry</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        .container {
+            margin: 50px auto;
+            width: 90%;
+            max-width: 600px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e90ff;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #1e90ff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0073e6;
+        }
+
+        .ticket-details {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            display: none; /* Hidden by default */
+        }
+
+        .ticket-details h2 {
+            margin-top: 0;
+            color: #1e90ff;
+        }
+
+        .cancel-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .cancel-section p {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ticket Enquiry</h1>
+
+        <div class="input-container">
+            <input type="text" id="ticket-id" placeholder="Enter Ticket ID" />
+            <button id="submit-button">Enter</button>
+        </div>
+
+        <div class="ticket-details" id="ticket-details">
+            <h2>Ticket Details</h2>
+            <p><strong>Ticket ID:</strong> <span id="detail-ticket-id"></span></p>
+            <p><strong>Name:</strong> <span id="detail-name"></span></p>
+            <p><strong>Flight Name:</strong> <span id="detail-flight"></span></p>
+            <p><strong>Source:</strong> <span id="detail-source"></span></p>
+            <p><strong>Destination:</strong> <span id="detail-destination"></span></p>
+            <p><strong>Arrival:</strong> <span id="detail-arrival"></span></p>
+            <p><strong>Departure:</strong> <span id="detail-departure"></span></p>
+            <p><strong>Date:</strong> <span id="detail-date"></span></p>
+            <p><strong>Class:</strong> <span id="detail-class"></span></p>
+            <p><strong>Seats:</strong> <span id="detail-seats"></span></p>
+            <p><strong>Total Price:</strong> <span id="detail-price"></span></p>
+
+            <div class="cancel-section">
+                <button id="cancel-button">Cancel</button>
+                <p>*Non-refundable</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('submit-button').addEventListener('click', function() {
+            const ticketId = document.getElementById('ticket-id').value;
+
+            // Mock ticket data for demonstration
+            const ticketData = {
+                id: '123456',
+                name: 'John Doe',
+                flight: 'Air India AI101',
+                source: 'Hyderabad',
+                destination: 'Delhi',
+                arrival: '20:08',
+                departure: '00:03',
+                date: '2025-01-25',
+                class: 'Economy',
+                seats: 2,
+                price: '$300'
+            };
+
+            // Check if the entered Ticket ID matches
+            if (ticketId === ticketData.id) {
+                document.getElementById('detail-ticket-id').textContent = ticketData.id;
+                document.getElementById('detail-name').textContent = ticketData.name;
+                document.getElementById('detail-flight').textContent = ticketData.flight;
+                document.getElementById('detail-source').textContent = ticketData.source;
+                document.getElementById('detail-destination').textContent = ticketData.destination;
+                document.getElementById('detail-arrival').textContent = ticketData.arrival;
+                document.getElementById('detail-departure').textContent = ticketData.departure;
+                document.getElementById('detail-date').textContent = ticketData.date;
+                document.getElementById('detail-class').textContent = ticketData.class;
+                document.getElementById('detail-seats').textContent = ticketData.seats;
+                document.getElementById('detail-price').textContent = ticketData.price;
+
+                // Show ticket details section
+                document.getElementById('ticket-details').style.display = 'block';
+            } else {
+                alert('Ticket ID not found. Please check and try again.');
+                document.getElementById('ticket-details').style.display = 'none';
+            }
+        });
+
+        document.getElementById('cancel-button').addEventListener('click', function() {
+            const ticketId = document.getElementById('detail-ticket-id').textContent;
+            
+            if (ticketId) {
+                alert('Your cancellation was successful.');
+                document.getElementById('ticket-details').style.display = 'none';
+            } else {
+                alert('No ticket to cancel.');
+            }
+        });
+    </script>
+</body>
+</html>
+

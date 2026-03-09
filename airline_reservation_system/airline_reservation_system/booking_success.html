@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Success</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+        }
+        .container {
+            margin: 50px auto;
+            width: 90%;
+            max-width: 600px;
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #32cd32;
+            margin-bottom: 20px;
+        }
+        .ticket-number {
+            color: #ffcc00;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #1e90ff;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0073e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Booking Successful!</h1>
+        <p>Thank you for your payment. Your booking has been completed successfully.</p>
+        <p>Your ticket number is:</p>
+        <div class="ticket-number" id="ticket-number">#TICKET123456</div>
+        <p>Please keep this ticket number for your records.</p>
+
+        <button id="download-ticket">Download Ticket</button>
+    </div>
+
+    <script>
+        // Function to generate a random ticket number
+        function generateTicketNumber() {
+            const prefix = "#TICKET";
+            const randomNumber = Math.floor(100000 + Math.random() * 900000); // 6-digit random number
+            return prefix + randomNumber;
+        }
+
+        // Display the ticket number dynamically
+        const ticketNumber = generateTicketNumber();
+        document.getElementById('ticket-number').textContent = ticketNumber;
+
+        // Download Ticket as a Text File
+        document.getElementById('download-ticket').addEventListener('click', function() {
+            const ticketDetails = `
+            Booking Successful!
+
+            Ticket Number: ${ticketNumber}
+            Booking Status: Successful
+            Thank you for choosing our service!
+            `;
+
+            const blob = new Blob([ticketDetails], { type: "text/plain" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "ticket.txt";
+            a.click();
+        });
+    </script>
+</body>
+</html>
+
+
